@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="music-player">
+        <div class="album-art-container">
+            <img id="album-art" src="Images/Img1.jpeg" alt="Album Art">
+        </div>
+        <div class="song-info">
+            <div id="song-title" class="title">Linked List Lullaby</div>
+            <div id="artist-name" class="artist">DSA Playlist</div>
+        </div>
+        <div class="progress-container">
+            <input type="range" id="progress-bar" min="0" max="100" value="0">
+            <div class="time-display">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">-0:00</span>
+            </div>
+        </div>
+        <div class="controls-large">
+            <button id="prev-btn" class="skip-btn"><i class="fas fa-backward"></i></button>
+            <button id="play-pause-btn" class="play-btn"><i class="fas fa-play"></i></button>
+            <button id="next-btn" class="skip-btn"><i class="fas fa-forward"></i></button>
+        </div>
+        <div class="footer-controls">
+            <button id="shuffle-btn" class="secondary-btn"><i class="fas fa-random"></i> Shuffle</button>
+            <button id="most-played-btn" class="secondary-btn"><i class="fas fa-fire"></i> Top Hits</button>
+            <button id="library-btn" class="secondary-btn"><i class="fas fa-list-ul"></i> Library</button>
+        </div>
+        <audio id="audio-player"></audio>
+    </div>
+
+    <div id="library-page" class="library-view hidden">
+        <div class="search-container">
+            <input type="text" id="song-search" placeholder="Search by title...">
+        </div>
+
+        <div class="add-song-container">
+            <h3>Add New Track</h3>
+            <div class="input-group">
+                <input type="text" id="new-song-title" placeholder="Song Title">
+                <input type="text" id="new-song-url" placeholder="Audio URL (e.g. Audio/Audio1.mp3)">
+                <select id="new-song-genre">
+                    <option value="General">General</option>
+                    <option value="Educational">Educational</option>
+                    <option value="Nature">Nature</option>
+                </select>
+                <button id="add-song-btn" class="secondary-btn">Add to Library</button>
+            </div>
+        </div>
+
+        <div class="library-header">
+            <h2>Library</h2>
+            <div class="header-actions">
+                <button id="undo-btn" class="secondary-btn"><i class="fas fa-undo"></i> Undo</button>
+                <button id="close-library-btn" class="secondary-btn"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+
+        <div id="genre-nav" class="genre-bar"></div>
+        <ul id="playlist-list" class="full-playlist"></ul>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

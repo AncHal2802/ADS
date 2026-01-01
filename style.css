@@ -1,0 +1,56 @@
+/* --- Global Reset --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; margin: 0; color: white;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('Images/bg.jpeg') center/cover no-repeat fixed;
+}
+
+.music-player {
+    width: 400px; padding: 25px; background: rgba(30,30,30,0.9);
+    border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px); text-align: center;
+    max-height: 95vh; overflow-y: auto; margin: 20px;
+}
+
+#progress-bar { width: 100%; height: 6px; cursor: pointer; accent-color: #1db954; }
+.time-display { display: flex; justify-content: space-between; font-size: 0.8em; color: #888; margin-top: 5px; }
+.controls-large { display: flex; justify-content: space-around; align-items: center; margin: 20px 0; }
+.play-btn { width: 60px; height: 60px; border-radius: 50%; background: white; color: black; border: none; font-size: 1.5em; cursor: pointer; }
+.skip-btn { background: none; border: none; color: white; font-size: 1.5em; cursor: pointer; }
+
+.footer-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.secondary-btn { padding: 8px 15px; border: 1px solid #555; border-radius: 20px; background: transparent; color: #ccc; cursor: pointer; font-size: 0.8em; }
+.secondary-btn:hover { background: white; color: black; }
+
+/* --- Library & Add Song Styles --- */
+.library-view {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #121212; z-index: 1000; display: flex; flex-direction: column;
+    padding: 20px; box-sizing: border-box;
+}
+
+.add-song-container {
+    padding: 15px; background: #1e1e1e; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333;
+}
+.add-song-container h3 { margin-top: 0; font-size: 1em; color: #1db954; margin-bottom: 10px; }
+.input-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.input-group input, .input-group select {
+    padding: 8px; border-radius: 5px; border: 1px solid #444; background: #111; color: white; flex: 1; min-width: 150px;
+}
+
+.library-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid #333; flex-shrink: 0; }
+.genre-bar { display: flex; gap: 10px; padding: 15px 0; overflow-x: auto; flex-shrink: 0; }
+.full-playlist { flex-grow: 1; list-style: none; padding: 0; margin: 0; overflow-y: auto; }
+
+.playlist-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px; background: #1e1e1e; border-radius: 10px; margin-bottom: 10px; cursor: pointer;
+}
+.playlist-item.playing { border-left: 4px solid #1db954; background: #282828; }
+.delete-btn { background: none; border: none; color: #ff4d4d; font-size: 1.1em; cursor: pointer; }
+
+.search-container { padding: 15px 0; border-top: 1px solid #333; flex-shrink: 0; }
+#song-search { width: 100%; padding: 12px; border-radius: 25px; border: 1px solid #444; background: #222; color: white; outline: none; }
+
+.hidden { display: none !important; }
